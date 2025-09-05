@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小爆虾 - 资源导航站</title>
+    <meta name="description" content="最懂你的导航网站">
+    <link rel="icon" href="https://m.360buyimg.com/i/jfs/t1/328126/1/2630/6731/6897617eF71c3fd3c/fe39e81a924ac337.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<style>
+	/* 全局样式 - 浅色系高级主题 */
+:root {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f3f5;
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+    --text-accent: #2c3e50;
+    --accent-primary: #6c5ce7;
+    --accent-secondary: #00b894;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+    --tag-bg: #f1f3f5;
+    --tag-active-bg: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background-color: var(--bg-primary);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(0, 184, 148, 0.05) 0%, transparent 20%),
+        linear-gradient(to bottom, var(--bg-primary), var(--bg-secondary));
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+    color: var(--text-primary);
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease;
+}
+
+/* 容器样式 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    width: 100px;
+    flex-shrink: 0;
+}
+
+/* 主内容区样式 */
+.main-content {
+    flex-grow: 1;
+}
+
+/* 标题样式 - 浅色系主题 */
+h1 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    background: linear-gradient(90deg, var(--accent-primary), #555, var(--accent-secondary));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+    text-align: center;
+    margin: 0 0 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(108, 92, 231, 0.15), 0 0 20px rgba(0, 184, 148, 0.1);
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* 结果计数样式 */
+.result-count {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin: -1rem 0 1.5rem;
+    text-align: right;
+    text-shadow: 0 0 5px rgba(99, 110, 114, 0.1);
+}
+
+/* 标签容器样式 */
+.tag-container {
+    display: flex;
+    margin-top: 7rem;
+    padding-left: 0rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* 二级标签容器 */
+.subtag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem 0;
+    padding: 0.75rem;
+    background-color: var(--tag-bg);
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px var(--shadow-color);
+    border: 1px solid rgba(108, 92, 231, 0.15);
+}
+
+/* 标签样式 */
+.tag {
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.375rem;
+    background-color: var(--tag-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.tag::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(108, 92, 231, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.subtag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--tag-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.8125rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.tag:hover,
+.subtag:hover {
+    background-color: #e9ecef;
+    transform: translateY(-1px);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 8px rgba(108, 92, 231, 0.2);
+}
+
+.tag:hover::after {
+    left: 100%;
+}
+
+.tag.active {
+    background: var(--tag-active-bg);
+    color: white;
+    box-shadow: 0 0 10px rgba(108, 92, 231, 0.25), 0 0 20px rgba(0, 184, 148, 0.2);
+    border: none;
+}
+
+.subtag.active {
+    background-color: var(--accent-secondary);
+    color: white;
+    border: none;
+    box-shadow: 0 0 8px rgba(0, 184, 148, 0.3);
+}
+
+/* 搜索容器样式 */
+.search-container {
+    position: relative;
+    display: flex;
+    margin-bottom: 1.5rem;
+}
+
+/* 搜索输入框样式 */
+.search-input {
+    flex-grow: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-size: 0.875rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px var(--shadow-color);
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-left: none;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1), 0 0 10px rgba(108, 92, 231, 0.15);
+}
+
+.search-input::placeholder {
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+/* 搜索引擎切换按钮样式 */
+.search-engine-btn {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-right: none;
+    border-radius: 0.5rem 0 0 0.5rem;
+    padding: 0 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+}
+
+.search-engine-btn:hover {
+    background-color: #e9ecef;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 8px rgba(108, 92, 231, 0.1);
+}
+
+/* 下拉菜单样式 */
+.search-engine-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px var(--shadow-color), 0 0 10px rgba(108, 92, 231, 0.05);
+    width: 200px;
+    margin-top: 0.25rem;
+    z-index: 100;
+    display: none;
+}
+
+.search-engine-dropdown.active {
+    display: block;
+}
+
+.search-engine-option {
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    color: var(--text-primary);
+}
+
+.search-engine-option:hover {
+    background-color: #e9ecef;
+    border-left: 3px solid var(--accent-primary);
+}
+
+.search-engine-option.active {
+    background-color: var(--tag-bg);
+    color: var(--accent-primary);
+    font-weight: 500;
+    border-left: 3px solid var(--accent-primary);
+}
+
+/* 搜索引擎图标美化 */
+.search-engine-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+/* 各搜索引擎品牌颜色 */
+.search-engine-option[data-engine="baidu"] .search-engine-icon {
+    color: #2319dc;
+}
+
+.search-engine-option[data-engine="sogou"] .search-engine-icon {
+    color: #e6162d;
+}
+
+.search-engine-option[data-engine="bing"] .search-engine-icon {
+    color: #0066b8;
+}
+
+.search-engine-option[data-engine="google"] .search-engine-icon {
+    background: linear-gradient(45deg, #4285f4, #34a853, #fbbc05, #ea4335);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.search-engine-option[data-engine="yandex"] .search-engine-icon {
+    color: #ff0000;
+}
+
+.search-engine-option[data-engine="bilibili"] .search-engine-icon {
+    color: #fb7299;
+}
+
+.search-engine-option:hover .search-engine-icon {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 3px currentColor);
+}
+
+/* 当前选中搜索引擎图标样式 */
+#currentEngineIcon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 新增推荐区样式 */
+.recommendation-section {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: rgba(241, 243, 245, 0.6);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(108, 92, 231, 0.15);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 15px rgba(0, 184, 148, 0.05);
+    position: relative;
+}
+
+.recommendation-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.recommendation-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-accent);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-shadow: 0 0 5px rgba(44, 62, 80, 0.1);
+}
+
+.recommendation-refresh {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 8px rgba(108, 92, 231, 0.2);
+}
+
+.recommendation-refresh:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.3), 0 0 5px rgba(0, 184, 148, 0.3);
+}
+
+.recommendation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.25rem;
+}
+
+.recommendation-card {
+    background-color: var(--bg-tertiary);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px var(--shadow-color);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.recommendation-card:hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08), 0 0 20px rgba(108, 92, 231, 0.15);
+    transform: translateY(-3px);
+    border-color: var(--accent-primary);
+}
+
+.recommendation-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.recommendation-card:hover::before {
+    transform: scaleX(1);
+}
+
+.recommendation-card a {
+    display: block;
+    padding: 1rem;
+    text-align: center;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.recommendation-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.recommendation-card .rec-category {
+    font-size: 0.75rem;
+    color: var(--text-accent);
+    display: block;
+}
+
+.recommendation-card .rec-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--accent-secondary);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.25rem;
+    font-weight: 500;
+    box-shadow: 0 0 5px rgba(0, 184, 148, 0.3);
+}
+
+/* 资源网格样式 */
+#websiteGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.25rem;
+}
+
+/* 资源卡片样式 */
+.website-card {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px var(--shadow-color);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.website-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.website-card:hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08), 0 0 20px rgba(108, 92, 231, 0.15);
+    transform: translateY(-3px);
+    border-color: var(--accent-primary);
+}
+
+.website-card:hover::before {
+    transform: scaleX(1);
+}
+
+.website-card a {
+    display: block;
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.website-card h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem 0;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.website-card span {
+    font-size: 0.75rem;
+    color: var(--text-accent);
+    text-shadow: 0 0 3px rgba(44, 62, 80, 0.05);
+}
+
+/* 简介样式 */
+.tooltip {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
+    padding: 0.65rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    max-width: 220px;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 0 10px rgba(108, 92, 231, 0.1);
+    border: 1px solid var(--accent-primary);
+    border-left: 3px solid var(--accent-secondary);
+}
+
+.tooltip.active {
+    opacity: 1;
+}
+
+/* 页脚样式 */
+footer {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    border-top: 1px solid var(--border-color);
+    text-shadow: 0 0 5px rgba(99, 110, 114, 0.05);
+}
+.site-description {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin: -1rem 0 1.5rem;
+    text-shadow: 0 0 8px rgba(99, 110, 114, 0.1);
+    padding: 0 1rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1), 0 0 15px rgba(108, 92, 231, 0.15);
+    z-index: 1000;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(0, 184, 148, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .tag-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    #websiteGrid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .website-card h2 {
+        font-size: 0.875rem;
+    }
+
+    .search-engine-dropdown {
+        width: 100%;
+        left: 0;
+        right: auto;
+    }
+
+    .theme-toggle {
+        bottom: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .recommendation-section {
+        padding: 0.75rem;
+    }
+
+    .recommendation-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 0.8rem;
+    }
+}
+	</style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧侧边栏 -->
+        <div class="sidebar">
+            <div class="tag-container">
+                <span class="tag active" data-tag="all">全部资源</span>
+                <span class="tag" data-tag="推荐">推荐</span>
+                <span class="tag" data-tag="二次元">二次元</span>
+                <span class="tag" data-tag="影视">影视</span>
+                <span class="tag" data-tag="云盘">云盘</span>
+                <span class="tag" data-tag="磁力">磁力</span>
+                <span class="tag" data-tag="美女">美女</span>
+                <span class="tag" data-tag="壁纸">壁纸</span>
+                <span class="tag" data-tag="音乐">音乐</span>
+                <span class="tag" data-tag="电子书">电子书</span>
+                <span class="tag" data-tag="学习">学习</span>
+                <span class="tag" data-tag="软件">软件</span>
+                <span class="tag" data-tag="游戏">游戏</span>
+                <span class="tag" data-tag="工作">工作</span>
+                <span class="tag" data-tag="生活">生活</span>
+            </div>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <h1>小爆虾导航</h1>
+            <p class="site-description">最懂你的导航网站</p>
+            
+            <!-- 推荐区 -->
+            <div class="recommendation-section">
+                <div class="recommendation-header">
+                    <h2 class="recommendation-title">
+                        <i class="fas fa-star"></i>精选推荐
+                    </极h2>
+                    <button class="recommendation-refresh" id="refreshRecommendations">
+                        <i class="fas fa-sync-alt"></i>刷新推荐
+                    </button>
+                </div>
+
+                <div class="recommendation-grid" id="recommendationGrid"></div>
+            </div>
+
+            <!-- 二级标签容器 -->
+            <div id="subtagContainer" class="subtag-container"></div>
+
+            <!-- 结果计数显示 -->
+            <div class="result-count" id="resultCount">加载中...</div>
+
+            <!-- 搜索框和搜索引擎切换 -->
+            <div class="search-container">
+                <button class="search-engine-btn" id="searchEngineBtn">
+                    <span id="currentEngineIcon" class="search-engine-icon"><i class="fab fa-baidu"></i></span>
+                    <span id="currentEngineText">百度</span>
+                    <i class="fas fa-chevron-down" id="engineDropdownIcon"></i>
+                </button>
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍搜索资源名称...">
+                <!-- 搜索引擎下拉菜单 -->
+                <div class="search-engine-dropdown" id="searchEngineDropdown">
+                    <div class="search-engine-option active" data-engine="baidu" data-name="百度">
+                        <span class="search-engine-icon"><i class="fab fa-baidu"></i></span>
+                        <span>百度</span>
+                    </div>
+                    <div class="search-engine-option" data-engine="sogou" data-name="搜狗">
+                        <span class="search-engine-icon"><i class="fas fa-search"></i></span>
+                        <span>搜狗</span>
+                    </div>
+                    <div class="search-engine-option" data-engine="bing" data-name="必应">
+                        <span class="search-engine-icon"><i class="fab fa-bing"></i></span>
+                        <span>必应</span>
+                    </div>
+                    <div class="search-engine-option" data-engine="google" data-name="谷歌">
+                        <span class="search-engine-icon"><i class="fab fa-google"></i></span>
+                        <span>谷歌</span>
+                    </div>
+                    <div class="search-engine-option" data-engine="yandex" data-name="Yandex">
+                        <span class="search-engine-icon"><i class="fab fa-yandex"></i></span>
+                        <span>Yandex</span>
+                    </div>
+                    <div class="search-engine-option" data-engine="bilibili" data-name="哔哩哔哩">
+                        <span class="search-engine-icon"><i class="fab fa-bilibili"></i></span>
+                        <span>哔哩哔哩</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 资源网格容器 -->
+            <div id="websiteGrid"></div>
+
+            <footer>
+                © 投稿&合作：2191966697@qq.com | 免责声明：本站仅提供资源索引
+            </footer>
+        </div>
+    </div>
+
+    <!-- 提示框元素 -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- 主题切换按钮 -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- 数据文件 -->
+    <script src="data.js"></script>
+    
+    <!-- 主应用脚本 -->
+    <script>
+        // 确保数据已经加载
+        if (!window.appData) {
+            alert("数据加载失败，请检查data.js文件");
+        }
+        
+        // 存储数据
+        const { searchEngines, subtagMap, websites } = window.appData;
+        
+        // 当前选中的搜索引擎
+        let currentSearchEngine = "yandex";
+        
+        // 当前选中的标签状态
+        let currentMainTag = 'all';
+        let currentSubTag = '全部';
+        
+        // 初始化页面
+        function init() {
+            // 先渲染网站
+            renderWebsites(websites);
+            
+            // 然后初始化其他组件
+            initTags();
+            initTooltips();
+            initSearchEngineDropdown();
+            initThemeToggle();
+            renderSubtags('全部资源');
+            updateResultCount(websites.length);
+            initRecommendations();
+            
+            // 添加搜索监听
+            document.getElementById('searchInput').addEventListener('input', filterWebsites);
+        }
+        
+        // 初始化推荐区域
+        function initRecommendations() {
+            renderRecommendations();
+        
+            document.getElementById('refreshRecommendations').addEventListener('click', function () {
+                renderRecommendations();
+                const grid = document.getElementById('recommendationGrid');
+                grid.style.opacity = 0.3;
+                setTimeout(() => {
+                    grid.style.opacity = 1;
+                }, 300);
+            });
+        }
+        
+        // 渲染推荐资源卡片
+        function renderRecommendations() {
+            const grid = document.getElementById('recommendationGrid');
+            grid.innerHTML = '';
+        
+            // 随机排序资源数据
+            const shuffled = [...websites].sort(() => 0.5 - Math.random());
+            
+            // 取前6个推荐项
+            const recommendations = shuffled.slice(0, 6);
+            
+            // 徽章类型
+            const badges = ["热门", "精选", "实用", "最新", "推荐"];
+        
+            recommendations.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'recommendation-card';
+                
+                // 随机选择一个徽章
+                const randomBadge = badges[Math.floor(Math.random() * badges.length)];
+        
+                card.innerHTML = `
+                    <a href="${rec.url}" target="_blank" data-desc="${rec.description}">
+                        <h3>${rec.name}</h3>
+                        <span class="rec-category">${rec.tag} · ${rec.subtag}</span>
+                        <span class="rec-badge">${randomBadge}</span>
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // 初始化主题切换按钮
+        function initThemeToggle() {
+            const themeToggle = document.getElementById('themeToggle');
+            const icon = themeToggle.querySelector('i');
+        
+            // 检查本地存储中的主题设置
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-theme');
+                if (document.body.classList.contains('dark-theme')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+        
+        // 初始化搜索引擎下拉菜单
+        function initSearchEngineDropdown() {
+            const dropdownBtn = document.getElementById('searchEngineBtn');
+            const dropdown = document.getElementById('searchEngineDropdown');
+            const options = document.querySelectorAll('.search-engine-option');
+            const currentEngineText = document.getElementById('currentEngineText');
+            const currentEngineIcon = document.getElementById('currentEngineIcon');
+            const searchInput = document.getElementById('searchInput');
+        
+            // 点击按钮切换下拉菜单显示状态
+            dropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('active');
+                // 旋转图标
+                const icon = document.getElementById('engineDropdownIcon');
+                icon.style.transform = dropdown.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0)';
+            });
+        
+            // 点击选项切换搜索引擎
+            options.forEach(option => {
+                option.addEventListener('click', (e) => {
+                    e.stopPropagation();
+        
+                    // 更新选中状态
+                    options.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+        
+                    // 更新当前搜索引擎
+                    currentSearchEngine = option.getAttribute('data-engine');
+                    const engine = searchEngines[currentSearchEngine];
+        
+                    // 更新按钮上的文本和图标
+                    currentEngineText.textContent = engine.name;
+                    currentEngineIcon.innerHTML = `<i class="${engine.icon}"></i>`;
+        
+                    // 关闭下拉菜单
+                    dropdown.classList.remove('active');
+                    document.getElementById('engineDropdownIcon').style.transform = 'rotate(0)';
+                });
+            });
+        
+            // 点击页面其他地方关闭下拉菜单
+            document.addEventListener('click', () => {
+                if (dropdown.classList.contains('active')) {
+                    dropdown.classList.remove('active');
+                    document.getElementById('engineDropdownIcon').style.transform = 'rotate(0)';
+                }
+            });
+        
+            // 按Enter键时使用当前搜索引擎进行搜索
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const searchTerm = searchInput.value.trim();
+                    if (searchTerm) {
+                        const engine = searchEngines[currentSearchEngine];
+                        if (engine) {
+                            window.open(engine.url + encodeURIComponent(searchTerm), '_blank');
+                        }
+                    }
+                }
+            });
+        }
+        
+        // 渲染资源卡片
+        function renderWebsites(webList) {
+            const grid = document.getElementById('websiteGrid');
+            grid.innerHTML = '';
+        
+            // 更新结果计数
+            updateResultCount(webList.length);
+        
+            // 如果没有匹配的资源，显示提示信息
+            if (webList.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-secondary);">
+                                    没有找到匹配的资源，请尝试其他搜索词或标签
+                                 </div>`;
+                return;
+            }
+        
+            webList.forEach(web => {
+                const card = document.createElement('div');
+                card.className = 'website-card';
+                card.innerHTML = `<a href="${web.url}" target="_blank" data-desc="${web.description}">
+                                    <h2>${web.name}</h2>
+                                    <span>${web.tag} · ${web.subtag}</span>
+                                </a>`;
+                grid.appendChild(card);
+            });
+        }
+        
+        // 更新结果计数显示
+        function updateResultCount(count) {
+            const countElement = document.getElementById('resultCount');
+            // 根据当前筛选条件生成描述文本
+            let filterDescription = '';
+        
+            if (currentMainTag !== 'all') {
+                filterDescription += currentMainTag;
+                if (currentSubTag !== '全部') {
+                    filterDescription += ' · ' + currentSubTag;
+                }
+            } else if (currentSubTag !== '全部') {
+                filterDescription = currentSubTag;
+            }
+        
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            if (searchTerm) {
+                filterDescription += (filterDescription ? ' · ' : '') + `搜索"${searchTerm}"`;
+            }
+        
+            // 生成最终显示文本
+            let displayText = `找到 <strong>${count}</strong> 个资源`;
+            if (filterDescription) {
+                displayText += `（${filterDescription}）`;
+            }
+        
+            countElement.innerHTML = displayText;
+        }
+        
+        // 渲染二级标签
+        function renderSubtags(mainTag) {
+            const subtagContainer = document.getElementById('subtagContainer');
+            subtagContainer.innerHTML = '';
+        
+            // 获取当前主标签对应的二级标签列表
+            const subtags = subtagMap[mainTag] || [];
+        
+            subtags.forEach(subtag => {
+                const subtagEl = document.createElement('span');
+                subtagEl.className = `subtag ${subtag === currentSubTag ? 'active' : ''}`;
+                subtagEl.textContent = subtag;
+                subtagEl.addEventListener('click', () => {
+                    // 更新二级标签活跃状态
+                    document.querySelectorAll('.subtag').forEach(el => {
+                        el.classList.remove('active');
+                    });
+                    subtagEl.classList.add('active');
+                    currentSubTag = subtag;
+                    filterWebsites();
+                });
+                subtagContainer.appendChild(subtagEl);
+            });
+        }
+        
+        // 初始化一级标签点击事件
+        function initTags() {
+            const tags = document.querySelectorAll('.tag');
+            tags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    // 移除所有一级标签活跃状态
+                    tags.forEach(t => t.classList.remove('active'));
+                    // 添加当前一级标签活跃状态
+                    tag.classList.add('active');
+        
+                    const tagValue = tag.getAttribute('data-tag');
+                    currentMainTag = tagValue;
+                    // 重置二级标签为"全部"
+                    currentSubTag = '全部';
+                    // 渲染对应二级标签
+                    renderSubtags(tagValue === 'all' ? '全部资源' : tagValue);
+                    // 筛选资源
+                    filterWebsites();
+                });
+            });
+        }
+        
+        // 筛选资源
+        function filterWebsites() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = websites;
+        
+            // 先按一级标签筛选
+            if (currentMainTag !== 'all') {
+                filtered = filtered.filter(web => web.tag === currentMainTag);
+            }
+        
+            // 再按二级标签筛选
+            if (currentSubTag !== '全部') {
+                filtered = filtered.filter(web => web.subtag === currentSubTag);
+            }
+        
+            // 最后按搜索词筛选
+            if (searchTerm) {
+                filtered = filtered.filter(web =>
+                    web.name.toLowerCase().includes(searchTerm) ||
+                    web.description.toLowerCase().includes(searchTerm) ||
+                    web.tag.toLowerCase().includes(searchTerm) ||
+                    web.subtag.toLowerCase().includes(searchTerm)
+                );
+            }
+        
+            renderWebsites(filtered);
+        }
+        
+        // 初始化提示框
+        function initTooltips() {
+            const tooltip = document.getElementById('tooltip');
+        
+            document.addEventListener('mouseover', (e) => {
+                const link = e.target.closest('.website-card a, .recommendation-card a');
+                if (link) {
+                    const desc = link.getAttribute('data-desc');
+                    if (desc) {
+                        tooltip.textContent = desc;
+                        tooltip.classList.add('active');
+                        
+                        // 使用鼠标位置
+                        tooltip.style.left = `${e.clientX + 10}px`;
+                        tooltip.style.top = `${e.clientY + 10}px`;
+                    }
+                }
+            });
+        
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest('.website-card a, .recommendation-card a')) {
+                    tooltip.classList.remove('active');
+                }
+            });
+        
+            // 鼠标移动时调整提示框位置
+            document.addEventListener('mousemove', (e) => {
+                if (tooltip.classList.contains('active')) {
+                    tooltip.style.left = `${e.clientX + 10}px`;
+                    tooltip.style.top = `${e.clientY + 10}px`;
+                }
+            });
+        }
+        
+        // 页面加载完成后初始化
+        window.onload = init;
+    </script>
+</body>
+</html>
